@@ -72,7 +72,9 @@ def main():
     # Detect kernel version from the manifest
     kernel_version = detect_kernel_version(xml_path)
     manifest_branch = f"common-{kernel_version}"
-    susfs_branch = f"gki-{kernel_version}-dev"
+    # susfs has no variant branches (e.g. "-sp"); use the base kernel version
+    susfs_version = re.sub(r"-sp$", "", kernel_version)
+    susfs_branch = f"gki-{susfs_version}-dev"
 
     print(f"Detected kernel version: {kernel_version}")
     print(f"Derived manifest branch: {manifest_branch}")
