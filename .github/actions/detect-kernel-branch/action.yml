@@ -14,7 +14,7 @@ outputs:
     description: Derived susfs branch, e.g. gki-android14-6.1-dev
     value: ${{ steps.detect.outputs.susfs-branch }}
   kernel-version:
-    description: Detected kernel version, e.g. android14-6.1
+    description: Base kernel version without variant suffix (e.g. -sp), e.g. android14-6.1
     value: ${{ steps.detect.outputs.kernel-version }}
 
 runs:

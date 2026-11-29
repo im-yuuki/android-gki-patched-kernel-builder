@@ -86,7 +86,8 @@ def main():
         with open(github_output, "a") as f:
             f.write(f"manifest-branch={manifest_branch}\n")
             f.write(f"susfs-branch={susfs_branch}\n")
-            f.write(f"kernel-version={kernel_version}\n")
+            # base version: used for susfs patch filename
+            f.write(f"kernel-version={susfs_version}\n")
 
 
 if __name__ == "__main__":
